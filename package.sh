@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-VERSION="1.3.7"
+VERSION="1.3.8"
 APP_NAME="gpgman"
 PKG_NAME="gpgman"
 SUMMARY="Dual-style GTK4/Libadwaita GUI and CLI OpenPGP & GnuPG Suite"
@@ -243,6 +243,7 @@ fi
 - Release 1.3.5 fixes the duplicate blank dock icon on Cinnamon and other X11 desktops (window class and bundled app-ID icons) and the installer icon-cache refresh.
 - Release 1.3.6 highlights password fields in red with a "Caps Lock is on" note while Caps Lock is active.
 - Release 1.3.7 clears password fields after 15 minutes of inactivity (adjustable in the System tab), adds a Light/Dark/System theme option in the System tab, and shows key details as rolling cards in the Keys tab.
+- Release 1.3.8 adds a Copy Public Key button directly on each key card in the Keys tab.
 EOF
 
     if command -v rpmbuild >/dev/null 2>&1; then

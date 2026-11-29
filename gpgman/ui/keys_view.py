@@ -208,10 +208,24 @@ class KeysView(Gtk.Box):
         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         row.set_child(outer)
 
+        header_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
+        outer.append(header_row)
+
         header = Gtk.Button(hexpand=True)
         header.add_css_class("flat")
         header.add_css_class("key-header")
-        outer.append(header)
+        header_row.append(header)
+
+        copy_btn = Gtk.Button(
+            icon_name="edit-copy-symbolic",
+            valign=Gtk.Align.CENTER,
+            tooltip_text="Copy Public Key",
+            margin_end=10,
+        )
+        copy_btn.add_css_class("flat")
+        copy_btn.add_css_class("circular")
+        copy_btn.connect("clicked", lambda _: self._copy_public_key(key))
+        header_row.append(copy_btn)
 
         hb = Gtk.Box(spacing=12)
         header.set_child(hb)
@@ -367,6 +381,14 @@ class KeysView(Gtk.Box):
     def _copy_text(self, text: str):
         Gdk.Display.get_default().get_clipboard().set(text)
         self.window.show_toast("Copied to clipboard.")
+
+    def _copy_public_key(self, key: GPGKey):
+        success, data = self.backend.export_public_key(key.key_id, armor=True)
+        if not success:
+            self.window.show_toast(f"Copy failed: {data}")
+            return
+        Gdk.Display.get_default().get_clipboard().set(data)
+        self.window.show_toast("Public key copied to clipboard.")
 
     def _change_passphrase(self, key: GPGKey):
         dialog = Adw.MessageDialog(
